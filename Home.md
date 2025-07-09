@@ -1,97 +1,134 @@
-🧠 Oracle Dashboard Wiki
+// ===================== README.md =====================
 
-📘 This documentation is GitHub Wiki and Confluence ready. Use it to navigate and manage your Oracle Dashboard deployment.
+# 🧠 Oracle Dashboard (RooCode Boilerplate)
 
-Welcome to the official documentation for the Oracle Dashboard – a modern, GPT-powered analytics platform built with RooCode AI roles. This wiki provides a complete guide for developers, analysts, and administrators.
+A modern, mobile-ready, user-friendly Oracle dashboard that connects via EZConnect or TNS, allowing users to run SQL queries, monitor performance, and manage roles.
 
-📘 Overview 
-Oracle Dashboard is an AI-enhanced analytics solution for querying, visualizing, and managing Oracle databases (10g–21c). It combines:
-React frontend with TailwindCSS
-FastAPI or Node.js backend
-Oracle Database connectivity via EZConnect or TNS
-JWT-based authentication and RBAC
-GPT integration for natural language SQL
-Grafana for time-series and tabular analytics
+# 📊 Grafana-based Data Analytics Platform
 
-📁 Key Components 
-Frontend
-Framework: React + Tailwind + ShadCN
-Pages: Login, Dashboard, Roles, Settings
+A comprehensive data analytics and visualization platform similar to Amazon QuickSight, built using Grafana as the frontend dashboard and connected to Oracle Database 10g Standard Edition using TNS (via tnsnames.ora).
 
-Components:
-GPTQueryAssistant: Converts natural language → SQL
-ChartCard, QueryEditor, RoleManager
-Backend
-Language: Node.js (Express) or Python (FastAPI)
+---
 
-Routes:
-/api/query, /api/nl2sql, /api/login, /api/metrics, /api/roles
+## 📐 Architecture
 
-Auth: JWT with middleware for role access
+```
+Frontend (React + Tailwind + GPT Plugin) <--> Backend (Node.js OR FastAPI)
+     ↘                               ↙
+       Oracle DB 10g–21c via EZConnect or TNS
+```
 
-NLP: GPT API integration for NL2SQL
-Oracle Integration
-Uses oracledb or cx_Oracle
-Connection via:
-EZConnect (env-based)
-TNS (tnsnames.ora configured)
+* Frontend: React + TailwindCSS + ShadCN
+* Backend: Node.js (Express) or FastAPI
+* Auth: JWT with role-based access control (RBAC)
+* Charts: Recharts + Grafana OSS
+* Oracle Drivers: oracledb (Node) or cx\_Oracle (Python)
+* Editor: Monaco SQL Editor
+* AI: GPT Plugin for NL2SQL translation
+* Mobile-first responsive design
 
-Dashboard
-Grafana OSS container
+## 📁 Folder Structure
 
-Dashboards:
-Sales Performance
-Inventory Overview
-Financial Summaries
-Customer Metrics
+```
+.
+├── backend
+├── frontend
+├── grafana
+├── uploads/
+├── .github/workflows
+├── docker-compose.yml
+├── deploy.sh / deploy.ps1
+├── swagger.yaml
+├── docs/
+└── README.md
+```
 
-🚀 Getting Started 
-1. Clone Repository
-git clone https://github.com/Ebret/Oracle-Dashboard
-cd Oracle-Dashboard
+## 🚀 Features
 
-2. Configure Environment
-Copy .env.template → .env and populate with Oracle + GPT values:
-cp backend/.env.template backend/.env
-3. Run Locally with Docker
+### 🧑‍💼 Frontend & Visualization
+
+* Grafana OSS dashboards
+* Natural Language to SQL (GPT plugin)
+* Interactive filters & analytics panels
+
+### 🔒 Security
+
+* JWT Auth
+* Role-based Access Control (RBAC)
+* Environment-configurable credentials
+
+### 🔧 Backend Integration
+
+* Oracle 10g–21c via TNS & EZConnect
+* NL2SQL OpenAI integration
+* Upload endpoint for CSV/XLSX/TXT
+
+### 📈 Dashboards
+
+* Sales, Inventory, Customers, Financials
+
+---
+
+## 🚀 Deployment
+
+### Local
+
+```bash
 docker-compose up --build
+```
 
-4. Access App
-Frontend: http://localhost:3000
-Grafana: http://localhost:3088 (admin/admin)
-File Uploads: http://localhost:8088
+### Production (Sample)
 
-🔒 Roles & Permissions 
-Role
-Access
-Admin
-Full control
-Analyst
-Dashboard & query use
-Viewer
-Read-only dashboards
+Use Render, Railway, Vercel (for frontend), or private VPS.
 
-📤 File Uploads 
-Directory: /uploads
-Supported: .csv, .xls, .xlsx, .txt
-Managed via nginx:alpine container
+### GitHub Pages (for frontend docs)
 
-🧠 GPT Natural Language Query 
-Route: /api/nl2sql
-Input: Prompt like “Top 5 products by sales this month”
-Output: Oracle-compatible SQL
-API Key: Set OPENAI_API_KEY in .env
+```bash
+git subtree push --prefix frontend/dist origin gh-pages
+```
 
-🧰 Developer Notes 
-Backend validated with validate-env.js
-All environment variables injected from .env
-Uses Monaco SQL Editor in frontend
-JWT stored in localStorage with auto-refresh
+---
 
-📚 Additional Resources 
-Grafana Provisioning Docs
-Oracle EZConnect Info
-OpenAI API Reference
+## 🔒 Security
 
-Built with ❤️ by RooCode – AI Roles: PM, BA, Architect, PO, SM, Dev
+* API keys via `.env`
+* Role checks in backend middleware
+* Login/token refresh endpoint
 
+---
+
+## 🔁 Continuous Integration
+
+* GitHub Actions for backend/frontend CI
+* Deploy job on main branch push
+* Lint + test runners for each module
+
+---
+
+## ⚙️ Automation
+
+* Dockerized setup
+* Shell scripts (`deploy.sh`, `deploy.ps1`)
+* Auto TNS config injection
+* Optional Oracle health check in `/api/metrics`
+
+---
+
+## 📄 Pages
+
+| Section          | Description                     |
+| ---------------- | ------------------------------- |
+| Architecture     | Platform structure overview     |
+| Folder Structure | Codebase layout                 |
+| Features         | Module breakdown                |
+| Docker Setup     | Local deployment                |
+| GitHub CI/CD     | Continuous integration & deploy |
+| API Endpoints    | Swagger/Postman ready           |
+| Security         | JWT, role, credential handling  |
+| Deployment       | Local & cloud options           |
+| Dashboards       | Grafana panel use cases         |
+| To-Do            | Ongoing roadmap                 |
+
+---
+
+> Built with ❤️ using RooCode AI Roles (PM, BA, Architect, PO, SM, Dev)
