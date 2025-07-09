@@ -1,0 +1,1 @@
+Grafana layout – dashboards by domain (sales, inventory, customer, finance)
