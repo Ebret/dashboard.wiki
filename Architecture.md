@@ -1,4 +1,6 @@
-
+Frontend (React + Tailwind + GPT Plugin) <--> Backend (Node.js OR FastAPI)
+     ↘                               ↙
+       Oracle DB 10g–21c via EZConnect or TNS
 
 
 Frontend: React + TailwindCSS + ShadCN
