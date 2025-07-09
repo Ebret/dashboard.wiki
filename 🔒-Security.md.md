@@ -1,0 +1,1 @@
+Lists all .env secrets, JWT token generation, RBAC logic, and TNS credential handling.
