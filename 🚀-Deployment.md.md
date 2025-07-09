@@ -1,1 +1,0 @@
-Instructions for Docker-based setup, GitHub Pages push, Render/Vercel VPS sample.
