@@ -28,4 +28,67 @@
 
 ---
 
-Would you like this roadmap imported to a **GitHub Project Board** with labels and task cards auto-created?
+📊 Dynamic Dashboard Generator
+
+This module allows users to upload structured data (CSV/XLSX) and automatically generate Grafana dashboards from it.
+
+🎯 Goal
+
+Empower analysts and business users to visualize data from external sources without writing any code.
+
+🧱 Architecture Flow
+
+[User Uploads File] → [Backend parses + stores metadata] → [Generator creates Grafana JSON] → [Dashboard auto-provisioned or previewed]
+
+📤 Backend API (FastAPI Version)
+
+POST /api/upload
+
+@app.post("/api/upload")
+def upload(file: UploadFile = File(...)):
+    # Save file to disk
+    # Use pandas to extract headers
+    # Return metadata
+
+POST /api/dashboard/generate
+
+@app.post("/api/dashboard/generate")
+def generate_dashboard(config: DashboardConfig):
+    # Accept chart type, file ref, columns
+    # Generate JSON
+    # Save to provisioning path
+
+React Wizard Component
+
+/frontend/components/DashboardWizard.tsx
+
+Step 1: Upload CSV/XLSX
+Step 2: Preview columns (checkboxes)
+Step 3: Select chart type (Bar, Line, Table)
+Step 4: Set labels (X, Y, title)
+Step 5: Submit → calls /api/dashboard/generate
+
+Drag & Drop file input (react-dropzone)
+DataTable preview (TanStack/Table)
+Chart type select (shadcn/ui or Radix)
+
+
+⚙️ Backend Notes
+
+Use Pandas (Python) or csv-parser/xlsx (Node)
+Save files under uploads/
+Templated Grafana JSON output
+Optionally trigger dashboard reload with HTTP API
+
+📁 Directory
+backend/
+  └── routes/
+      ├── upload.py
+      └── generate.py
+frontend/
+  └── components/
+      └── DashboardWizard.tsx
+uploads/
+config/
+  └── grafana/provisioning/dashboards/
+
